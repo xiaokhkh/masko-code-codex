@@ -1,0 +1,16 @@
+{
+  "name": "masko-code-codex-bridge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Codex session bridge for Masko Code",
+  "main": "watcher.js",
+  "scripts": {
+    "start": "node watcher.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chokidar": "^5.0.0"
+  }
+}

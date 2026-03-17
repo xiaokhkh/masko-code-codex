@@ -32,6 +32,7 @@
 | 💬 | **Question answering** | Answer Claude's questions directly from the overlay |
 | 📋 | **Plan review** | Review and approve plans without opening your terminal |
 | 📊 | **Session tracking** | Monitor active sessions, subagents, and status at a glance |
+| 🤖 | **Codex mode (bridge)** | Optional Codex CLI bridge maps `~/.codex/sessions/*.jsonl` into Masko events so mascot states react to Codex |
 | 🔔 | **Notification dashboard** | Priority levels, resolution tracking, color-coded activity feed |
 | 🖥️ | **Find the right terminal** | Jump to the correct terminal tab — supports 13 terminals and IDEs including iTerm2, Ghostty, VS Code, Cursor, and more |
 | 🔀 | **Session switcher** | Double-tap `⌘` to switch between Claude Code sessions |
@@ -101,6 +102,31 @@ Click a session in the dashboard or click the mascot overlay to jump to the righ
 - macOS 14.0+ (Sonoma)
 - Apple Silicon or Intel Mac
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
+- Optional for Codex mode: Codex CLI + Node.js 18+
+
+## Codex Version (Bridge)
+
+This repository includes a Codex bridge at [`codex-bridge/`](codex-bridge) that adapts Codex rollout events into Masko hook events.
+
+Design reference:
+
+- [`agent-paperclip`](https://github.com/fredruss/agent-paperclip) Codex watcher (`~/.codex/sessions/**/*.jsonl` tail + event mapping)
+
+Quick run:
+
+```bash
+cd codex-bridge
+npm install
+npm start
+```
+
+Or from repo root:
+
+```bash
+./scripts/start-codex-bridge.sh
+```
+
+With Masko running, the mascot will react to Codex session activity (start, tool use, response, completion).
 
 ## Install
 
